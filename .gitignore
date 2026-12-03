@@ -1,0 +1,22 @@
+# Build output
+Q-Reminder.exe
+Q-Reminder-*.exe
+/build/
+.build/
+.rsrc/
+*.syso.tmp
+
+# Local data and logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+test-out.txt
+tidy-out.txt
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

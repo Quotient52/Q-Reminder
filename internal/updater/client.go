@@ -108,11 +108,8 @@ func PickAsset(assets []Asset) *Asset {
 			continue
 		}
 		score := 0
-		switch {
-		case strings.Contains(name, "q-reminder"), strings.Contains(name, "q_reminder"), strings.Contains(name, "qreminder"):
+		if strings.Contains(name, "q-reminder") || strings.Contains(name, "q_reminder") || strings.Contains(name, "qreminder") {
 			score += 5
-		case strings.Contains(name, "x-reminder"), strings.Contains(name, "x_reminder"), strings.Contains(name, "xreminder"):
-			score += 4
 		}
 		if strings.Contains(name, "amd64") || strings.Contains(name, "x86_64") || strings.Contains(name, "64bit") {
 			score += 2

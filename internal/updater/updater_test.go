@@ -52,13 +52,14 @@ func TestCheckLatest(t *testing.T) {
 	payload := Release{
 		TagName: "v1.2.0",
 		Body:    "**Fixes**",
-		HTMLURL: "https://github.com/Quotient52/X-Reminder/releases/tag/v1.2.0",
+		HTMLURL: "https://github.com/Quotient52/Q-Reminder/releases/tag/v1.2.0",
 		Assets: []Asset{
+			{Name: "Q-Reminder-Setup-1.2.0.exe", DownloadURL: "https://example.test/setup.exe", Size: 90},
 			{Name: "Q-Reminder-1.2.0-windows-amd64.exe", DownloadURL: "https://example.test/app.exe", Size: 100, Digest: "sha256:" + strings.Repeat("a", 64)},
 		},
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/repos/Quotient52/X-Reminder/releases/latest" {
+		if r.URL.Path != "/repos/"+Repo+"/releases/latest" {
 			http.NotFound(w, r)
 			return
 		}

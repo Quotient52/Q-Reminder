@@ -12,10 +12,10 @@ import (
 
 const (
 	// Repo is the GitHub repository used for automatic updates.
-	Repo = "Quotient52/X-Reminder"
+	Repo = "Quotient52/Q-Reminder"
 
 	// ReleasesPage is a browser-friendly link to the latest release.
-	ReleasesPage = "https://github.com/Quotient52/X-Reminder/releases/latest"
+	ReleasesPage = "https://github.com/Quotient52/Q-Reminder/releases/latest"
 
 	// SupportURL is the project page linked from Settings / About.
 	SupportURL = "https://github.com/Quotient52/Q-Reminder"

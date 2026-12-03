@@ -2,7 +2,7 @@
 ; Build: ISCC.exe installer\Q-Reminder.iss
 
 #define AppName "Q-Reminder"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppPublisher "Quotient52"
 #define AppURL "https://github.com/Quotient52/Q-Reminder"
 #define AppExeName "Q-Reminder.exe"

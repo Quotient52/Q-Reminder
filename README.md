@@ -42,10 +42,10 @@ Samsung-Reminder-style task list.
 Download the latest package from
 [GitHub Releases](https://github.com/Quotient52/Q-Reminder/releases):
 
-- **Q-Reminder-Setup-1.0.0.exe** — per-user Windows installer (no administrator
+- **Q-Reminder-Setup-1.0.1.exe** — per-user Windows installer (no administrator
   rights required). Adds Start Menu/optional desktop shortcuts and an optional
   “start with Windows” task.
-- **Q-Reminder-1.0.0-windows-amd64.exe** — portable executable; just run it.
+- **Q-Reminder-1.0.1-windows-amd64.exe** — portable executable; just run it.
 
 User data is preserved in `%APPDATA%\Q-Reminder` and is not removed by the
 installer or uninstaller.
@@ -102,7 +102,7 @@ With Inno Setup 6 installed:
 .\build-installer.ps1
 ```
 
-The per-user installer is written to `dist\Q-Reminder-Setup-1.0.0.exe`.
+The per-user installer is written to `dist\Q-Reminder-Setup-1.0.1.exe`.
 The installer script lives in `installer\Q-Reminder.iss` and can also be compiled
 directly with `ISCC.exe installer\Q-Reminder.iss`.
 
@@ -147,10 +147,10 @@ editor to see the result without leaving the reminder.
 ## Auto-update and support
 
 Q-Reminder checks the latest GitHub release for
-`Quotient52/X-Reminder`:
+`Quotient52/Q-Reminder`:
 
 ```text
-https://api.github.com/repos/Quotient52/X-Reminder/releases/latest
+https://api.github.com/repos/Quotient52/Q-Reminder/releases/latest
 ```
 
 The check runs a few seconds after startup (unless disabled) and any time you press
@@ -168,9 +168,10 @@ If automatic downloads are disabled, you are offered a **Download & install** bu
 instead. **Later** remembers the dismissed version so the same release is not
 downloaded again automatically.
 
-> The update feed is the `X-Reminder` repository (as specified for this project).
-> The support / star link in **Settings → Support** points to
+> Releases and the update feed both come from
 > [github.com/Quotient52/Q-Reminder](https://github.com/Quotient52/Q-Reminder).
+> The portable `Q-Reminder-<version>-windows-amd64.exe` asset is preferred for
+> automatic updates; setup packages are ignored by the updater.
 
 Updates need a published release with an `.exe` asset and network access to GitHub.
 GitHub rate limits are reported in the settings status; try again later.

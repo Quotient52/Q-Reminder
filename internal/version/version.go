@@ -8,7 +8,7 @@ package version
 // Version is the semantic version of this build. Development builds use a
 // value that compares lower than any released version so update checks still
 // work while developing.
-var Version = "1.0.0"
+var Version = "1.0.1"
 
 // Commit is the git revision baked into the executable, when available.
 var Commit = "dev"

@@ -7,6 +7,7 @@ Q-Reminder-*.exe
 *.syso.tmp
 
 # Local data and logs
+dist/
 *.db
 *.db-shm
 *.db-wal

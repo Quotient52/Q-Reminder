@@ -37,6 +37,19 @@ Samsung-Reminder-style task list.
 | C compiler | Required by `github.com/mattn/go-sqlite3` (CGO). On Windows, MSYS2 **UCRT64** gcc works well: `C:\msys64\ucrt64\bin`. |
 | windres | Optional, from the same MinGW toolchain, used to embed the `.exe` icon and version info. |
 
+## Install
+
+Download the latest package from
+[GitHub Releases](https://github.com/Quotient52/Q-Reminder/releases):
+
+- **Q-Reminder-Setup-1.0.0.exe** — per-user Windows installer (no administrator
+  rights required). Adds Start Menu/optional desktop shortcuts and an optional
+  “start with Windows” task.
+- **Q-Reminder-1.0.0-windows-amd64.exe** — portable executable; just run it.
+
+User data is preserved in `%APPDATA%\Q-Reminder` and is not removed by the
+installer or uninstaller.
+
 ## Build
 
 From the project directory:
@@ -79,6 +92,19 @@ go build -trimpath -ldflags "-H=windowsgui -s -w" -o Q-Reminder.exe .
 icon is used for the window and tray. Run `.\build.ps1` once to generate
 `Q-Reminder.ico` and `rsrc_windows_amd64.syso`; a later plain `go build` will then
 also carry the executable icon.
+
+### Build the Windows installer
+
+With Inno Setup 6 installed:
+
+```powershell
+.\build.ps1
+.\build-installer.ps1
+```
+
+The per-user installer is written to `dist\Q-Reminder-Setup-1.0.0.exe`.
+The installer script lives in `installer\Q-Reminder.iss` and can also be compiled
+directly with `ISCC.exe installer\Q-Reminder.iss`.
 
 ## Run and use
 
@@ -178,7 +204,9 @@ the PC off has no effect on missed reminders.
 | `internal/assets` | Embedded PNG icons, scaled on demand. |
 | `internal/version` | Version/commit/build-date variables set with `-ldflags`. |
 | `tools/makeicon` | Converts `Q-Reminder.png` into a multi-size Windows `.ico`. |
+| `installer/Q-Reminder.iss` | Inno Setup script for the per-user Windows installer. |
 | `build.ps1` / `build.bat` | One-command release build with icon embedding. |
+| `build-installer.ps1` | Compiles the installer into `dist/`. |
 
 The database schema is created automatically on first run and seeds three starter
 categories: Personal, Work and Ideas. All timestamps are stored as Unix seconds and
